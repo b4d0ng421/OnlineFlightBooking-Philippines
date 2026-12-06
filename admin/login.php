@@ -23,7 +23,7 @@ if (isset($_GET['error'])) {
         min-height: 100vh;
         font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
         background: #F5F7FB;
-        margin: -20px; /* Offsets default body margins if any exist in header.php */
+        width: 100%;
     }
     .auth-visual {
         flex: 1;
@@ -175,6 +175,7 @@ if (isset($_GET['error'])) {
         .auth-visual { padding: 40px 20px; flex: none; height: auto; min-height: 280px; text-align: center; align-items: center; }
         .plane-path { display: none; }
         .auth-form-side { width: 100%; padding: 40px 20px; }
+        .auth-field input { font-size: 16px; } /* stops iOS zoom-on-focus */
     }
 </style>
 

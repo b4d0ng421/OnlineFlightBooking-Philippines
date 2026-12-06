@@ -242,7 +242,7 @@ if (isset($_GET['error'])) {
 <section class="el-explore">
     <div class="el-container">
         <div class="el-explore-head">
-            <h2 style="font-size:28px;">Explore the Philippines</h2>
+            <h2 class="el-explore-title">Explore the Philippines</h2>
             <p>Eight islands, eight landmarks &mdash; swipe or click a city to jump straight there.</p>
         </div>
 
@@ -385,6 +385,26 @@ document.addEventListener('DOMContentLoaded', function() {
             if (index >= destSlides.length) index = 0;
             showDestSlide(index);
         });
+    }
+
+    // Swipe left / right on touch screens (the heading promises it)
+    const destHero = document.getElementById('destHero');
+    if (destHero) {
+        let touchStartX = 0;
+        let touchStartY = 0;
+        destHero.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].clientX;
+            touchStartY = e.changedTouches[0].clientY;
+        }, { passive: true });
+        destHero.addEventListener('touchend', e => {
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            // ignore short drags and mostly-vertical scrolls
+            if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
+            const total = destSlides.length;
+            showDestSlide(dx < 0 ? (currentDestIndex + 1) % total
+                                 : (currentDestIndex - 1 + total) % total);
+        }, { passive: true });
     }
 
     // 3. Search Flights CTA button sync

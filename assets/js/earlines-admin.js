@@ -73,6 +73,39 @@ document.addEventListener('DOMContentLoaded', function () {
     panel.addEventListener('click', function (e) { e.stopPropagation(); });
   });
 
+  // Mobile: collapsible sidebar (top bar + hamburger below 900px)
+  var sidebar = document.querySelector('.sidebar');
+  var sidebarToggle = document.getElementById('sidebarToggle');
+  if (sidebar && sidebarToggle) {
+    sidebarToggle.addEventListener('click', function () {
+      var open = sidebar.classList.toggle('open');
+      sidebarToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var icon = sidebarToggle.querySelector('i');
+      if (icon) icon.className = open ? 'fa fa-times' : 'fa fa-bars';
+    });
+  }
+
+  // Tables: copy each column heading onto its cells (data-label) so the CSS can
+  // turn rows into stacked cards on narrow screens, and wrap light tables in a
+  // scroll container so they never push the page sideways.
+  document.querySelectorAll('table.board, table.data-table').forEach(function (table) {
+    var heads = Array.prototype.map.call(table.querySelectorAll('thead th'), function (th) {
+      return th.textContent.trim();
+    });
+    table.querySelectorAll('tbody tr').forEach(function (row) {
+      if (row.children.length !== heads.length) return; // e.g. the colspan "no rows" message
+      Array.prototype.forEach.call(row.children, function (cell, i) {
+        if (heads[i]) cell.setAttribute('data-label', heads[i]);
+      });
+    });
+    if (table.classList.contains('data-table') && !table.parentNode.classList.contains('table-scroll')) {
+      var wrap = document.createElement('div');
+      wrap.className = 'table-scroll';
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    }
+  });
+
   // Confirm before destructive actions (delete flight / delete airline)
   document.querySelectorAll('form.confirm-delete').forEach(function (f) {
     f.addEventListener('submit', function (e) {

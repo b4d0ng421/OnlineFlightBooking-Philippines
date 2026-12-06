@@ -66,7 +66,6 @@ if (isset($_COOKIE['Uname']) && isset($_COOKIE['Upwd'])) {
         min-height: calc(100vh - 70px); /* Adjusts for navbar if present */
         font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
         background: #F5F7FB;
-        margin: -20px; /* Counteracts default padding in some header files */
     }
     .user-auth-visual {
         flex: 1;
@@ -205,6 +204,7 @@ if (isset($_COOKIE['Uname']) && isset($_COOKIE['Upwd'])) {
         .user-auth-visual { padding: 40px 20px; flex: none; height: 300px; justify-content: center; text-align: center; }
         .user-visual-content { margin: 0 auto; }
         .user-auth-form-side { width: 100%; padding: 40px 20px; }
+        .user-auth-field input { font-size: 16px; } /* stops iOS zoom-on-focus */
     }
 </style>
 

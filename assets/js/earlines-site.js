@@ -103,7 +103,12 @@ document.addEventListener('DOMContentLoaded', function () {
           if (sel.options[i].value === city) { sel.selectedIndex = i; break; }
         }
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      var card = document.querySelector('.el-search-card');
+      if (card && card.scrollIntoView) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     });
   });
 

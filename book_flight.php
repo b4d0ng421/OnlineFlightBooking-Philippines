@@ -35,7 +35,13 @@ require 'helpers/init_conn_db.php';
 
             <?php
             function displayFlightCard($row, $passengers, $type, $f_class, $ret_date) {
-                $price = calc_fare($row['Price'], $passengers, $type, $f_class);
+                $price = (int) $row['Price'] * (int) $passengers;
+                if ($type === 'round') {
+                    $price = $price * 2;
+                }
+                if ($f_class == 'B') {
+                    $price += 0.5 * $price;
+                }
                 
                 if ($row['status'] === '') {
                     $status = 'Not yet Departed';

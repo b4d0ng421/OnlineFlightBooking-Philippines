@@ -13,7 +13,7 @@ function earlines_nav_active($page, $current) {
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/earlines-admin.css?v=3">
+    <link rel="stylesheet" href="../assets/css/earlines-admin.css?v=4">
     <title>Earlines &mdash; Admin</title>
     <link rel="icon" href="../assets/images/brand.png" type="image/x-icon">
 </head>
@@ -25,6 +25,9 @@ function earlines_nav_active($page, $current) {
             <span class="brand-mark"><i class="fa fa-paper-plane"></i></span>
             <span class="brand-word">Earlines</span>
         </a>
+        <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+            <i class="fa fa-bars"></i>
+        </button>
 
         <nav class="nav">
             <a class="nav-link <?php echo earlines_nav_active('index.php', $current_page); ?>" href="index.php">

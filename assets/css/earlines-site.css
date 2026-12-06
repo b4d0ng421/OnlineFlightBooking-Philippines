@@ -359,17 +359,18 @@ h1, h2, h3, h4, h5 {
 
 /* ---------- Boarding pass (ticket / e-ticket) ---------- */
 
+/* No overflow:hidden here - it would clip the "Actions" dropdown on the stub.
+   The rounded corners are applied to the two halves instead. */
 .el-boardingpass {
   display: flex;
   border-radius: var(--radius-lg);
-  /* visible (was hidden) so the Actions dropdown inside the stub is not clipped */
-  overflow: visible;
   box-shadow: var(--shadow-card);
   margin-bottom: 26px;
 }
-.el-bp-main { flex: 3; background: var(--card); padding: 28px 30px; border-radius: var(--radius-lg) 0 0 var(--radius-lg); }
+.el-bp-main { flex: 3; min-width: 0; background: var(--card); padding: 28px 30px; border-radius: var(--radius-lg) 0 0 var(--radius-lg); }
 .el-bp-stub {
   flex: 1;
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
   background: var(--ink);
   color: #fff;
   padding: 24px;
@@ -379,7 +380,6 @@ h1, h2, h3, h4, h5 {
   justify-content: center;
   text-align: center;
   position: relative;
-  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
 }
 .el-bp-stub::before {
   content: '';
@@ -571,8 +571,6 @@ h1, h2, h3, h4, h5 {
   .el-flight-card { grid-template-columns: 1fr 1fr; }
   .el-perk-grid { grid-template-columns: 1fr; }
   .el-boardingpass { flex-direction: column; }
-  .el-bp-main { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
-  .el-bp-stub { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
 }
 @media (max-width: 576px) {
   .el-field-grid, .el-field-grid.cols-5 { grid-template-columns: 1fr; }
@@ -720,4 +718,162 @@ h1, h2, h3, h4, h5 {
 @media (max-width: 768px) {
   .el-dest-hero { height: 400px; }
   .el-dest-slide { padding: 24px; }
+}
+
+/* =========================================================
+   RESPONSIVE LAYER
+   Mobile-first fixes layered on top of the base styles above.
+   Breakpoints follow Bootstrap 4: 992 (lg), 768 (md), 576 (sm).
+   ========================================================= */
+
+html { overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+img { max-width: 100%; }
+
+/* grid children must be allowed to shrink (date inputs, selects) */
+.el-field, .el-field-group, .el-flight-card > div { min-width: 0; }
+.el-field input[type="date"] { display: block; min-width: 0; max-width: 100%; min-height: 44px; }
+.el-search-card { scroll-margin-top: 84px; }
+.el-explore-title { font-size: 28px; }
+
+/* ---------- Navbar ---------- */
+/* The inner container is a non-wrapping flex row, which squeezed the opened
+   mobile menu in beside the logo. Let it wrap so the menu gets its own row. */
+.el-navbar .el-container { flex-wrap: wrap; }
+
+@media (max-width: 991.98px) {
+  .el-navbar { padding: 10px 0; }
+  .el-navbar .navbar-collapse { padding: 8px 0 4px 0; }
+  .el-navbar .navbar-nav { margin-left: 0 !important; margin-right: 0 !important; }
+  .el-navbar .nav-item { margin-right: 0 !important; }
+  .el-navbar .nav-link { padding: 12px 4px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .el-navbar .navbar-nav.navbar-right { padding-top: 4px; }
+  .el-navbar .navbar-nav.navbar-right .nav-item { padding: 12px 4px; }
+  .el-navbar .logout_form { padding: 12px 4px; }
+  .el-navbar .dropdown { margin: 14px 0 6px 0; }
+  .el-navbar .btn-login { width: 100%; padding: 12px 20px; }
+  .el-navbar .dropdown-menu {
+    position: static !important;
+    transform: none !important;
+    float: none;
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .el-hero { padding: 48px 0 64px 0; }
+
+  /* five fields in two columns: let the last one span the full row */
+  .el-field-grid.cols-5 .el-field:last-child { grid-column: 1 / -1; }
+
+  /* flight result card: fare / book button gets its own full-width row */
+  .el-flight-card > :last-child {
+    grid-column: 1 / -1;
+    text-align: left !important;
+    border-top: 1px dashed var(--line);
+    padding-top: 14px;
+  }
+  .el-flight-card > :last-child form { max-width: 280px; }
+
+  /* boarding pass stacks: perforation notches move to the left/right edges */
+  .el-bp-main { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .el-bp-stub { border-radius: 0 0 var(--radius-lg) var(--radius-lg); padding: 22px 20px; }
+  .el-bp-stub::before { left: -12px; top: -12px; transform: none; }
+  .el-bp-stub::after {
+    content: '';
+    position: absolute;
+    right: -12px; top: -12px;
+    width: 24px; height: 24px;
+    background: var(--paper);
+    border-radius: 50%;
+  }
+}
+
+/* ---------- Tablet / large phone ---------- */
+@media (max-width: 767.98px) {
+  .el-container { padding-left: 18px; padding-right: 18px; }
+  .el-page { padding: 36px 0 52px 0; }
+  .el-page-title { font-size: 26px; }
+  .el-page-sub { margin-bottom: 24px; }
+  .el-perks { padding: 40px 0; }
+  .el-perk-grid { gap: 22px; }
+  .el-explore { padding: 48px 0 56px 0; }
+  .el-explore-title { font-size: 24px; }
+
+  /* destination slider: move the arrows out of the text's way */
+  .el-dest-nav-arrow { top: 16px; transform: none; width: 38px; height: 38px; }
+  .el-dest-nav-arrow.prev { left: auto; right: 64px; }
+  .el-dest-nav-arrow.next { right: 16px; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 575.98px) {
+  .el-container { padding-left: 16px; padding-right: 16px; }
+
+  .el-hero { padding: 36px 0 44px 0; }
+  .el-hero-title { font-size: 28px; line-height: 1.2; }
+  .el-hero-title[style] { font-size: 28px !important; }   /* about.php sets 34px inline */
+  .el-hero-sub { font-size: 14px; margin-bottom: 24px; }
+
+  .el-search-card { padding: 18px 16px; border-radius: var(--radius-md); }
+  .el-tab-row .el-tab-btn { flex: 1; padding: 10px 12px; }
+  .el-field-grid, .el-field-grid.cols-5 { gap: 14px; }
+  .el-search-card form > .d-flex { flex-direction: column; align-items: stretch !important; }
+  .el-search-submit { width: 100%; justify-content: center; }
+  .el-stepper button { width: 36px; height: 36px; }
+
+  /* 16px stops iOS Safari zooming the page when a field is focused */
+  .el-field select, .el-field input,
+  .el-field-group input, .el-field-group select, .el-field-group textarea { font-size: 16px; }
+
+  /* destination ticker under the search card */
+  .el-slideshow { height: 152px; margin-top: 22px; }
+  .el-slide { padding: 14px 16px 32px 16px; gap: 12px; }
+  .el-slide-icon { width: 44px; height: 44px; font-size: 20px; }
+  .el-slide-city { font-size: 17px; }
+  .el-slide-tag { font-size: 12.5px; }
+  .el-slide-dots { position: absolute; left: 16px; right: 16px; bottom: 12px; justify-content: center; }
+
+  /* destination slider */
+  .el-dest-hero { height: 460px; border-radius: var(--radius-md); }
+  .el-dest-slide { padding: 20px 18px 24px 18px; }
+  .el-dest-city { font-size: 26px; margin-bottom: 8px; }
+  .el-dest-slide-content p { font-size: 13.5px; margin-bottom: 8px; }
+  .el-dest-strip { gap: 8px; }
+  .el-dest-nav-btn { padding: 7px 14px; font-size: 12.5px; }
+
+  /* flight result cards: airline / times / status / fare in a compact 2-col grid */
+  .el-flight-card { grid-template-columns: 1fr 1fr; padding: 18px 16px; gap: 14px; }
+  .el-flight-card > :nth-child(1),
+  .el-flight-card > :nth-child(4) { grid-column: 1 / -1; }
+  .el-flight-card > :last-child form { max-width: none; }
+
+  .el-card { padding: 24px 18px; }
+  .el-tracker { padding: 20px 18px; }
+  .el-track-city { font-size: 17px; }
+  .el-track-clock { font-size: 18px; }
+
+  .el-bp-main { padding: 22px 18px; }
+  .el-bp-head { flex-wrap: wrap; gap: 8px; }
+  .el-bp-row { gap: 16px 20px; }
+  .el-bp-col { min-width: 90px; }
+  .el-bp-value-lg { font-size: 22px; }
+  .el-bp-value, .el-bp-value-lg { overflow-wrap: anywhere; }
+
+  .el-rating { font-size: 30px; }
+  .el-footer { padding: 32px 0 22px 0; }
+}
+
+@media (max-width: 359.98px) {
+  .el-hero-title, .el-hero-title[style] { font-size: 24px !important; }
+  .el-brand-word { font-size: 18px; }
+}
+
+/* ---------- Print (e-ticket) ---------- */
+/* A4 is narrower than 992px, so without this the boarding pass would print stacked. */
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .el-boardingpass { flex-direction: row; box-shadow: none; border: 1px solid var(--line); }
+  .el-bp-main { border-radius: var(--radius-lg) 0 0 var(--radius-lg); padding: 28px 30px; }
+  .el-bp-stub { border-radius: 0 var(--radius-lg) var(--radius-lg) 0; padding: 24px; }
+  .el-bp-stub::before { left: -12px; top: 50%; transform: translateY(-50%); }
+  .el-bp-stub::after { display: none; }
 }

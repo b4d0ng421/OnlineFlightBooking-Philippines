@@ -7,73 +7,36 @@
     require 'helpers/init_conn_db.php';
 
     if (isset($_POST['cancel_but'])) {
-        $ticket_id = (int) $_POST['ticket_id'];
-
-        // 1. Find the passenger for this ticket -- ONLY if the ticket belongs
-        //    to the logged-in user (stops people cancelling other users' tickets).
+        $ticket_id = $_POST['ticket_id'];
         $stmt = mysqli_stmt_init($conn);
-        $sql = 'SELECT passenger_id FROM Ticket WHERE ticket_id=? AND user_id=?';
+        $sql = 'SELECT * FROM Ticket WHERE ticket_id=?';
+        $stmt = mysqli_stmt_init($conn);
         if (!mysqli_stmt_prepare($stmt, $sql)) {
             header('Location: ticket.php?error=sqlerror');
             exit();
-        }
-        mysqli_stmt_bind_param($stmt, 'ii', $ticket_id, $_SESSION['userId']);
-        mysqli_stmt_execute($stmt);
-        $result = mysqli_stmt_get_result($stmt);
-
-        if ($row = mysqli_fetch_assoc($result)) {
-            $passenger_id = (int) $row['passenger_id'];
-
-            // 2. Deleting the passenger also deletes ALL of that passenger's
-            //    tickets (ON DELETE CASCADE) -- a round trip has two. So collect
-            //    them all first, then give every seat back.
-            $to_free = array();
-            $stmt_all = mysqli_stmt_init($conn);
-            $sql_all = 'SELECT flight_id, class FROM Ticket WHERE passenger_id=? AND user_id=?';
-            if (!mysqli_stmt_prepare($stmt_all, $sql_all)) {
-                header('Location: ticket.php?error=sqlerror');
-                exit();
-            }
-            mysqli_stmt_bind_param($stmt_all, 'ii', $passenger_id, $_SESSION['userId']);
-            mysqli_stmt_execute($stmt_all);
-            $res_all = mysqli_stmt_get_result($stmt_all);
-            while ($t = mysqli_fetch_assoc($res_all)) {
-                $to_free[] = $t;
-            }
-
-            // 3. Do the seat refund + delete as one unit: all or nothing.
-            mysqli_begin_transaction($conn);
-            $ok = true;
-
-            foreach ($to_free as $t) {
-                if ($t['class'] === 'B') {
-                    $sql_seat = 'UPDATE Flight SET bus_seats = bus_seats + 1 WHERE flight_id=?';
-                } else {
-                    $sql_seat = 'UPDATE Flight SET Seats = Seats + 1 WHERE flight_id=?';
-                }
-                $stmt_seat = mysqli_stmt_init($conn);
-                if (!mysqli_stmt_prepare($stmt_seat, $sql_seat)) { $ok = false; break; }
-                mysqli_stmt_bind_param($stmt_seat, 'i', $t['flight_id']);
-                if (!mysqli_stmt_execute($stmt_seat)) { $ok = false; break; }
-            }
-
-            if ($ok) {
+        } else {
+            mysqli_stmt_bind_param($stmt, 'i', $ticket_id);
+            mysqli_stmt_execute($stmt);
+            $result = mysqli_stmt_get_result($stmt);
+            if ($row = mysqli_fetch_assoc($result)) {
+                $sql_pas = 'DELETE FROM Passenger_profile WHERE passenger_id=? ';
                 $stmt_pas = mysqli_stmt_init($conn);
-                $sql_pas = 'DELETE FROM Passenger_profile WHERE passenger_id=? AND user_id=?';
                 if (!mysqli_stmt_prepare($stmt_pas, $sql_pas)) {
-                    $ok = false;
+                    header('Location: ticket.php?error=sqlerror');
+                    exit();
                 } else {
-                    mysqli_stmt_bind_param($stmt_pas, 'ii', $passenger_id, $_SESSION['userId']);
-                    if (!mysqli_stmt_execute($stmt_pas)) { $ok = false; }
+                    mysqli_stmt_bind_param($stmt_pas, 'i', $row['passenger_id']);
+                    mysqli_stmt_execute($stmt_pas);
+                    $sql_t = 'DELETE FROM Ticket WHERE ticket_id=?';
+                    $stmt_t = mysqli_stmt_init($conn);
+                    if (!mysqli_stmt_prepare($stmt_t, $sql_t)) {
+                        header('Location: ticket.php?error=sqlerror');
+                        exit();
+                    } else {
+                        mysqli_stmt_bind_param($stmt_t, 'i', $row['ticket_id']);
+                        mysqli_stmt_execute($stmt_t);
+                    }
                 }
-            }
-
-            if ($ok) {
-                mysqli_commit($conn);
-            } else {
-                mysqli_rollback($conn);
-                header('Location: ticket.php?error=sqlerror');
-                exit();
             }
         }
     }
