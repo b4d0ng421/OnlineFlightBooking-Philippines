@@ -3,6 +3,11 @@ session_start();
 use PHPMailer\PHPMailer\PHPMailer;
 if(isset($_POST['pay_but']) && isset($_SESSION['userId'])) {
     require '../helpers/init_conn_db.php';  
+    // No booking in progress (e.g. page refreshed after paying) -> do nothing.
+    if(!isset($_SESSION['flight_id'],$_SESSION['price'],$_SESSION['passengers'],$_SESSION['type'],$_SESSION['class'],$_SESSION['ret_date'])) {
+        header('Location: ../index.php');
+        exit();
+    }
     $flight_id = $_SESSION['flight_id'];
     $price = $_SESSION['price'];
     $passengers = $_SESSION['passengers'];
@@ -12,6 +17,10 @@ if(isset($_POST['pay_but']) && isset($_SESSION['userId'])) {
     $type = $_SESSION['type'];
     $class = $_SESSION['class'];
     $ret_date = $_SESSION['ret_date'];
+    // $price is the TOTAL for the whole booking (all passengers, both legs, class).
+    // Each ticket gets only its own share, not the full total.
+    $legs = ($type === 'round') ? 2 : 1;
+    $ticket_cost = (int) round($price / (count($pass_ids) * $legs));
     $card_no = $_POST['cc-number'];
     $expiry = $_POST['cc-exp'];  
     $sql = 'INSERT INTO PAYMENT (user_id,expire_date,amount,flight_id,card_no) 
@@ -23,7 +32,10 @@ if(isset($_POST['pay_but']) && isset($_SESSION['userId'])) {
     } else {
         mysqli_stmt_bind_param($stmt,'isiis',$_SESSION['userId'],
             $expiry,$price,$flight_id,$card_no);          
-        mysqli_stmt_execute($stmt);       
+        if(!mysqli_stmt_execute($stmt)) {
+            header('Location: ../payment.php?error=sqlerror');
+            exit();
+        }
         $stmt = mysqli_stmt_init($conn);
         $flag = false;
         foreach ($pass_ids as $i) {
@@ -113,7 +125,7 @@ if(isset($_POST['pay_but']) && isset($_SESSION['userId'])) {
                         exit();            
                     } else {
                         mysqli_stmt_bind_param($stmt,'iisisi',$i,
-                            $flight_id,$new_seat,$price,$class,$_SESSION['userId']);            
+                            $flight_id,$new_seat,$ticket_cost,$class,$_SESSION['userId']);            
                         mysqli_stmt_execute($stmt);  
                         $flag = true;
                     }                                                                       
@@ -214,7 +226,7 @@ if(isset($_POST['pay_but']) && isset($_SESSION['userId'])) {
                             exit();            
                         } else {
                             mysqli_stmt_bind_param($stmt,'iisisi',$i,
-                                $flight_id,$new_seat,$price,$class,$_SESSION['userId']);            
+                                $flight_id,$new_seat,$ticket_cost,$class,$_SESSION['userId']);            
                             mysqli_stmt_execute($stmt);  
                             $flag = true;
                         }                                                                       

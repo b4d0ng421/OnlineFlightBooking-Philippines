@@ -1,0 +1,165 @@
+├── admin
+│   ├── airlcnt.php
+│   ├── all_flights.php
+│   ├── amtcnt.php
+│   ├── flight.php
+│   ├── flightscnt.php
+│   ├── footer.php
+│   ├── header.php
+│   ├── index.php
+│   ├── list_airlines.php
+│   ├── login.php
+│   ├── pass_list.php
+│   ├── psngrcnt.php
+│   └── review.php
+├── assets
+│   ├── css
+│   │   ├── admin.css
+│   │   ├── earlines-admin.css
+│   │   ├── earlines-site.css
+│   │   ├── form.css
+│   │   ├── form.css.map
+│   │   ├── form.scss
+│   │   ├── login.css
+│   │   ├── pass.css
+│   │   ├── Product Sans Bold.ttf
+│   │   ├── review.css
+│   │   ├── user_login.css
+│   │   └── user.css
+│   ├── images
+│   │   ├── airtic.png
+│   │   ├── beach.svg
+│   │   ├── magellan cross.jpg
+│   │   ├── mayon volcano legazpi city.jpg
+│   │   ├── philippine eagle center davao city.webp
+│   │   ├── rizal boulevard dumaguete city.jpg
+│   │   ├── rizal park.jpg
+│   │   ├── session road baguio.jpg
+│   │   ├── suitcase.svg
+│   │   ├── underground river puerto princesa.jpg
+│   │   ├── wallet.svg
+│   │   └── white beach boracay caticlan.jpg
+│   ├── js
+│   │   ├── earlines-admin.js
+│   │   ├── earlines-site.js
+│   │   └── easyResponsiveTabs.js
+│   └── layout.txt
+├── DATABASE FILE
+│   └── ofbsphp.sql
+├── helpers
+│   ├── helper.php
+│   └── init_conn_db.php
+├── includes
+│   ├── admin
+│   │   ├── admin.inc.php
+│   │   ├── airline.inc.php
+│   │   ├── flight.inc.php
+│   │   ├── login.inc.php
+│   │   ├── register.inc.php
+│   │   └── update_status.php
+│   ├── feedback.inc.php
+│   ├── login.inc.php
+│   ├── logout.inc.php
+│   ├── pass_detail.inc.php
+│   ├── payment.inc.php
+│   ├── register.inc.php
+│   ├── reset-password.inc.php
+│   └── reset-request.inc.php
+├── sub-views
+│   ├── footer.php
+│   └── header.php
+├── vendor
+│   ├── composer
+│   │   ├── autoload_classmap.php
+│   │   ├── autoload_namespaces.php
+│   │   ├── autoload_psr4.php
+│   │   ├── autoload_real.php
+│   │   ├── autoload_static.php
+│   │   ├── ClassLoader.php
+│   │   ├── installed.json
+│   │   └── LICENSE
+│   ├── phpmailer
+│   │   └── phpmailer
+│   │       ├── language
+│   │       │   ├── phpmailer.lang-af.php
+│   │       │   ├── phpmailer.lang-ar.php
+│   │       │   ├── phpmailer.lang-az.php
+│   │       │   ├── phpmailer.lang-ba.php
+│   │       │   ├── phpmailer.lang-be.php
+│   │       │   ├── phpmailer.lang-bg.php
+│   │       │   ├── phpmailer.lang-ca.php
+│   │       │   ├── phpmailer.lang-ch.php
+│   │       │   ├── phpmailer.lang-cs.php
+│   │       │   ├── phpmailer.lang-da.php
+│   │       │   ├── phpmailer.lang-de.php
+│   │       │   ├── phpmailer.lang-el.php
+│   │       │   ├── phpmailer.lang-eo.php
+│   │       │   ├── phpmailer.lang-es.php
+│   │       │   ├── phpmailer.lang-et.php
+│   │       │   ├── phpmailer.lang-fa.php
+│   │       │   ├── phpmailer.lang-fi.php
+│   │       │   ├── phpmailer.lang-fo.php
+│   │       │   ├── phpmailer.lang-fr.php
+│   │       │   ├── phpmailer.lang-gl.php
+│   │       │   ├── phpmailer.lang-he.php
+│   │       │   ├── phpmailer.lang-hi.php
+│   │       │   ├── phpmailer.lang-hr.php
+│   │       │   ├── phpmailer.lang-hu.php
+│   │       │   ├── phpmailer.lang-hy.php
+│   │       │   ├── phpmailer.lang-id.php
+│   │       │   ├── phpmailer.lang-it.php
+│   │       │   ├── phpmailer.lang-ja.php
+│   │       │   ├── phpmailer.lang-ka.php
+│   │       │   ├── phpmailer.lang-ko.php
+│   │       │   ├── phpmailer.lang-lt.php
+│   │       │   ├── phpmailer.lang-lv.php
+│   │       │   ├── phpmailer.lang-mg.php
+│   │       │   ├── phpmailer.lang-ms.php
+│   │       │   ├── phpmailer.lang-nb.php
+│   │       │   ├── phpmailer.lang-nl.php
+│   │       │   ├── phpmailer.lang-pl.php
+│   │       │   ├── phpmailer.lang-pt_br.php
+│   │       │   ├── phpmailer.lang-pt.php
+│   │       │   ├── phpmailer.lang-ro.php
+│   │       │   ├── phpmailer.lang-ru.php
+│   │       │   ├── phpmailer.lang-sk.php
+│   │       │   ├── phpmailer.lang-sl.php
+│   │       │   ├── phpmailer.lang-sr.php
+│   │       │   ├── phpmailer.lang-sv.php
+│   │       │   ├── phpmailer.lang-tl.php
+│   │       │   ├── phpmailer.lang-tr.php
+│   │       │   ├── phpmailer.lang-uk.php
+│   │       │   ├── phpmailer.lang-vi.php
+│   │       │   ├── phpmailer.lang-zh_cn.php
+│   │       │   └── phpmailer.lang-zh.php
+│   │       ├── src
+│   │       │   ├── Exception.php
+│   │       │   ├── OAuth.php
+│   │       │   ├── PHPMailer.php
+│   │       │   ├── POP3.php
+│   │       │   └── SMTP.php
+│   │       ├── composer.json
+│   │       ├── get_oauth_token.php
+│   │       └── LICENSE
+│   └── autoload.php
+├── 01 LOGIN DETAILS & PROJECT INFO.txt
+├── about.php
+├── book_flight.php
+├── create-new-pwd.php
+├── e_ticket.php
+├── feedback.php
+├── index.php
+├── login.php
+├── my_flights.php
+├── pass_form.php
+├── pay_success.php
+├── payment.php
+├── register.php
+├── reset-pwd.php
+└── ticket.php
+
+
+code for tree
+
+npm install -g tree-md-generator
+make-tree --ignore ".vscode,node_modules,.git" --output tree.txt

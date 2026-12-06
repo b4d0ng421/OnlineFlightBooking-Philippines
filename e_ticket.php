@@ -14,13 +14,13 @@ body { background: var(--paper); }
     if (isset($_POST['print_but'])) {
         $ticket_id = $_POST['ticket_id'];
         $stmt = mysqli_stmt_init($conn);
-        $sql = 'SELECT * FROM Ticket WHERE ticket_id=?';
+        $sql = 'SELECT * FROM Ticket WHERE ticket_id=? AND user_id=?';
         $stmt = mysqli_stmt_init($conn);
         if (!mysqli_stmt_prepare($stmt, $sql)) {
             header('Location: ticket.php?error=sqlerror');
             exit();
         } else {
-            mysqli_stmt_bind_param($stmt, 'i', $ticket_id);
+            mysqli_stmt_bind_param($stmt, 'ii', $ticket_id, $_SESSION['userId']);
             mysqli_stmt_execute($stmt);
             $result = mysqli_stmt_get_result($stmt);
             if ($row = mysqli_fetch_assoc($result)) {

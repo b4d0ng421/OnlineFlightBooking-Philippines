@@ -362,11 +362,12 @@ h1, h2, h3, h4, h5 {
 .el-boardingpass {
   display: flex;
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  /* visible (was hidden) so the Actions dropdown inside the stub is not clipped */
+  overflow: visible;
   box-shadow: var(--shadow-card);
   margin-bottom: 26px;
 }
-.el-bp-main { flex: 3; background: var(--card); padding: 28px 30px; }
+.el-bp-main { flex: 3; background: var(--card); padding: 28px 30px; border-radius: var(--radius-lg) 0 0 var(--radius-lg); }
 .el-bp-stub {
   flex: 1;
   background: var(--ink);
@@ -378,6 +379,7 @@ h1, h2, h3, h4, h5 {
   justify-content: center;
   text-align: center;
   position: relative;
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
 }
 .el-bp-stub::before {
   content: '';
@@ -569,6 +571,8 @@ h1, h2, h3, h4, h5 {
   .el-flight-card { grid-template-columns: 1fr 1fr; }
   .el-perk-grid { grid-template-columns: 1fr; }
   .el-boardingpass { flex-direction: column; }
+  .el-bp-main { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .el-bp-stub { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
 }
 @media (max-width: 576px) {
   .el-field-grid, .el-field-grid.cols-5 { grid-template-columns: 1fr; }
