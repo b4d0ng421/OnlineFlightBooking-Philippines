@@ -20,6 +20,7 @@ if (isset($_GET['error'])) {
     $ret_date = $_POST['ret_date'];
     ?>
 
+<?php $el_step = 3; subview('steps.php'); ?>
 <div class="el-page">
     <div class="el-container" style="max-width:760px;">
         <div class="el-page-title">Passenger Details</div>

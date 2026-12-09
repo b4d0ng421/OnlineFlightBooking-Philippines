@@ -2,6 +2,7 @@
 <?php subview('header.php'); ?>
 <?php if (isset($_SESSION['userId'])) { ?>
 
+<?php $el_step = 4; subview('steps.php'); ?>
 <div class="el-page">
     <div class="el-container" style="max-width:460px;">
         <?php

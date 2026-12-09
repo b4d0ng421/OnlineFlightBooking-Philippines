@@ -116,3 +116,38 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+
+/* =========================================================
+   MOTION & POLISH LAYER (admin)
+   ========================================================= */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.addEventListener('DOMContentLoaded', function () {
+    // Give siblings an index (--i) so CSS can stagger their entrance
+    document.querySelectorAll('.stat-grid, .review-grid, tbody').forEach(function (group) {
+      Array.prototype.forEach.call(group.children, function (el, i) {
+        el.style.setProperty('--i', Math.min(i, 12));
+      });
+    });
+  });
+
+  // Ripple on buttons
+  var rippleSel = '.logout-btn, .pill-btn, .tab-btn, .row-action-btn, .btn-primary, .auth-submit, .sidebar-toggle';
+  document.addEventListener('click', function (e) {
+    if (reduce) return;
+    var btn = e.target.closest && e.target.closest(rippleSel);
+    if (!btn) return;
+    var r = btn.getBoundingClientRect();
+    var size = Math.max(r.width, r.height) * 2;
+    var x = (e.clientX || e.clientY) ? e.clientX - r.left : r.width / 2;
+    var y = (e.clientX || e.clientY) ? e.clientY - r.top : r.height / 2;
+    var s = document.createElement('span');
+    s.className = 'ad-ripple';
+    s.style.width = s.style.height = size + 'px';
+    s.style.left = (x - size / 2) + 'px';
+    s.style.top = (y - size / 2) + 'px';
+    btn.appendChild(s);
+    setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 650);
+  });
+})();

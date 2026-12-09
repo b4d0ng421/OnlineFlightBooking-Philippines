@@ -1,6 +1,7 @@
 <?php include_once 'helpers/helper.php'; ?>
 <?php subview('header.php'); ?>
 
+<?php $el_step = 6; subview('steps.php'); ?>
 <div class="el-page d-flex align-items-center justify-content-center" style="min-height:75vh;">
     <div class="el-container" style="max-width:520px;">
         <div class="el-card text-center">
