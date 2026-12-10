@@ -15,21 +15,24 @@ if (!function_exists('el_nav_active')) {
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="theme-color" content="#0B3D91">
+    <meta name="theme-color" content="#07594F">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
     <link rel="stylesheet" href="assets/css/earlines-site.css?v=11">
+    <link rel="stylesheet" href="assets/css/earlines-home.css?v=1">
+    <link rel="stylesheet" href="assets/css/earlines-booking.css?v=1">
+    <link rel="stylesheet" href="assets/css/earlines-redesign.css?v=1">
     <title>Earlines &mdash; Book Flights Across the Philippines</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230B3D91'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E%E2%9C%88%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="assets/images/earlines-logo.svg">
 </head>
 <body>
 <nav class="el-navbar navbar navbar-expand-lg navbar-light">
     <div class="el-container d-flex align-items-center justify-content-between w-100">
         <a class="navbar-brand" href="index.php">
-            <span class="el-brand-mark"><i class="fa fa-paper-plane"></i></span>
+            <span class="el-brand-mark"><img src="assets/images/earlines-logo.svg" alt="Earlines logo"></span>
             <span class="el-brand-word">Ear<b>lines</b></span>
         </a>
 

@@ -1,0 +1,180 @@
+/* =========================================================
+   EARLINES — HOMEPAGE DESIGN ENHANCEMENTS
+   Batch 1. Loaded after earlines-site.css.
+   This file changes presentation only; PHP and JS are untouched.
+   ========================================================= */
+:root {
+  --el-home-navy: #0A1F44;
+  --el-home-blue: #0B3D91;
+  --el-home-bright: #1A5FD8;
+  --el-home-yellow: #FFD100;
+  --el-home-bg: #F5F7FB;
+}
+
+body { background: var(--el-home-bg); }
+.el-container { max-width: 1240px; }
+
+/* Navigation */
+.el-navbar {
+  background: rgba(255,255,255,.97);
+  border-bottom: 1px solid #E5EAF2;
+  box-shadow: 0 4px 20px rgba(10,31,68,.045);
+  backdrop-filter: blur(14px);
+}
+.el-brand-mark {
+  box-shadow: 0 7px 18px rgba(11,61,145,.22);
+}
+.el-navbar .nav-link { transition: background .2s ease, color .2s ease; }
+
+/* Hero */
+.el-hero--home {
+  padding-top: 82px;
+  background: linear-gradient(125deg,#071A3B 0%,#0B3D91 64%,#1A5FD8 100%);
+}
+.el-hero-img { background-position: center 42%; }
+.el-hero-bg::after {
+  background: linear-gradient(90deg,rgba(5,22,55,.88),rgba(8,43,102,.57)),
+              linear-gradient(180deg,rgba(5,22,55,.08),rgba(5,22,55,.55));
+}
+.el-hero-chip {
+  padding: 9px 15px;
+  border-color: rgba(255,255,255,.34);
+  background: rgba(255,255,255,.13);
+  backdrop-filter: blur(10px);
+}
+.el-hero--home .el-hero-title {
+  max-width: 800px;
+  font-size: clamp(40px,6vw,68px);
+  line-height: 1.06;
+  letter-spacing: -.045em;
+}
+.el-hero--home .el-hero-title em { color: var(--el-home-yellow); }
+.el-hero--home .el-hero-sub {
+  max-width: 650px;
+  line-height: 1.75;
+  color: rgba(255,255,255,.88);
+}
+
+/* Flight search panel */
+.el-booker {
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 22px;
+  box-shadow: 0 28px 75px rgba(3,18,48,.30);
+}
+.el-booker-top { margin-bottom: 18px; }
+.el-field {
+  min-height: 72px;
+  border-radius: 13px;
+  background: #FCFDFF;
+  border-color: #E2E8F1;
+}
+.el-field:hover { border-color: #B9CBE6; background: #fff; }
+.el-field:focus-within,.el-field.is-open {
+  border-color: var(--el-home-bright);
+  box-shadow: 0 0 0 4px rgba(26,95,216,.10);
+}
+.el-search-submit {
+  min-height: 72px;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#FFE45C,#FFD100);
+  color: #102C60;
+  box-shadow: 0 9px 22px rgba(240,185,11,.25);
+}
+.el-search-submit:hover {
+  background: linear-gradient(135deg,#FFEA78,#FFD100);
+  box-shadow: 0 13px 27px rgba(240,185,11,.35);
+}
+.el-chip { padding: 8px 13px; background: #F8FAFD; }
+
+/* Trust row */
+.el-trust { gap: 14px; }
+.el-trust-item {
+  min-height: 78px;
+  padding: 13px;
+  border: 1px solid #E7ECF4;
+  border-radius: 15px;
+  background: #fff;
+  transition: transform .25s ease,box-shadow .25s ease;
+}
+.el-trust-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(10,31,68,.07);
+}
+.el-section--first { padding-top: 135px; }
+
+/* Content sections */
+.el-section-title { color: var(--el-home-navy); letter-spacing: -.035em; }
+.el-eyebrow { color: var(--el-home-bright); }
+.el-dest-grid { gap: 20px; }
+.el-dest-card {
+  border-radius: 19px;
+  box-shadow: 0 8px 24px rgba(10,31,68,.10);
+}
+.el-dest-card::after {
+  background: linear-gradient(180deg,rgba(5,25,63,.02) 15%,rgba(5,25,63,.22) 43%,rgba(5,25,63,.94) 100%);
+}
+.el-dest-price { padding: 8px 13px; }
+.el-feature {
+  border-radius: 19px;
+  border-color: #E5EAF2;
+  box-shadow: 0 5px 18px rgba(10,31,68,.035);
+}
+.el-feature:hover { box-shadow: 0 16px 34px rgba(10,31,68,.09); }
+.el-feature-icon { background: #EDF3FF; }
+.el-stats {
+  border-radius: 23px;
+  background: linear-gradient(120deg,#071D46,#0B3D91 68%,#1A5FD8);
+}
+.el-cta {
+  border-radius: 23px;
+  background: linear-gradient(115deg,#071D46,#0B3D91 70%,#1A5FD8);
+}
+.el-btn-cta {
+  border-radius: 999px;
+  padding: 13px 23px;
+  background: var(--el-home-yellow);
+  color: var(--el-home-navy) !important;
+  font-weight: 800;
+}
+.el-footer { border-top: 4px solid var(--el-home-yellow); }
+
+/* Keyboard accessibility */
+.el-booker button:focus-visible,
+.el-dest-card:focus-visible,
+.el-navbar a:focus-visible {
+  outline: 3px solid #F2B900;
+  outline-offset: 3px;
+}
+
+/* Responsive refinements */
+@media (max-width: 991.98px) {
+  .el-hero--home { padding-top: 65px; }
+  .el-booker { padding: 19px; }
+  .el-section--first { padding-top: 115px; }
+  .el-trust { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+  .el-container { padding-left: 17px; padding-right: 17px; }
+  .el-hero--home { padding-top: 48px; }
+  .el-hero--home .el-hero-title {
+    font-size: clamp(37px,10vw,49px);
+    letter-spacing: -.04em;
+  }
+  .el-hero--home .el-hero-sub { font-size: 14px; line-height: 1.7; }
+  .el-booker { padding: 15px; border-radius: 18px; margin-bottom: -48px; }
+  .el-booker-top { align-items: flex-start; }
+  .el-trip-toggle { max-width: 100%; }
+  .el-trip-toggle button { min-width: 0; padding-left: 13px; padding-right: 13px; }
+  .el-field { min-height: 66px; padding: 10px; }
+  .el-field select,.el-field input[type="date"],.el-trav-btn { font-size: 13px; }
+  .el-search-submit { min-height: 56px; width: 100%; }
+  .el-section { padding-top: 56px; padding-bottom: 56px; }
+  .el-section--first { padding-top: 94px; }
+  .el-trust { grid-template-columns: 1fr; gap: 10px; }
+  .el-dest-grid,.el-feature-grid { grid-template-columns: 1fr; }
+  .el-dest-card { aspect-ratio: 4 / 3; }
+  .el-feature { padding: 23px; }
+  .el-cta { padding: 28px 22px; align-items: flex-start; }
+  .el-footer-grid { grid-template-columns: 1fr 1fr; gap: 25px; }
+}

@@ -1,0 +1,150 @@
+/* =========================================================
+   EARLINES — BOOKING EXPERIENCE ENHANCEMENTS
+   Batch 2. Presentation-only overrides; existing PHP forms,
+   database queries, POST names, and booking handlers stay intact.
+   ========================================================= */
+
+/* Search results */
+.el-resbar {
+  background: linear-gradient(120deg,#082B66 0%,#0B3D91 62%,#1A5FD8 100%);
+  border: 0;
+  box-shadow: 0 18px 42px rgba(8,43,102,.18);
+}
+.el-resbar-route { letter-spacing: -.025em; }
+.el-rchip {
+  border-color: rgba(255,255,255,.24);
+  background: rgba(255,255,255,.12);
+  color: rgba(255,255,255,.94);
+  backdrop-filter: blur(8px);
+}
+.el-modify {
+  border: 1px solid rgba(255,255,255,.48);
+  border-radius: 999px;
+  padding: 9px 15px;
+  color: #fff;
+  transition: background .2s ease, transform .2s ease;
+}
+.el-modify:hover { color:#082B66; background:#FFD100; border-color:#FFD100; transform:translateY(-1px); }
+.el-results { padding-top: 4px; }
+.el-results-count { font-size: 18px; }
+.el-flight-card {
+  border: 1px solid #E2E8F2;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(10,31,68,.055);
+  overflow: hidden;
+}
+.el-fc-main { padding: 24px 26px; }
+.el-fc-logo { box-shadow: 0 7px 18px rgba(11,61,145,.18); }
+.el-fc-point strong { letter-spacing: -.035em; }
+.el-fc-line { background: linear-gradient(90deg,#B8C8E2,#1A5FD8,#B8C8E2); }
+.el-fc-side { background: linear-gradient(180deg,#FBFCFF,#F5F8FD); padding: 22px; }
+.el-fc-price strong { font-size: 27px; letter-spacing: -.04em; }
+.el-fc-side .el-btn { min-width: 132px; min-height: 46px; }
+.el-filters { border:1px solid #E3EAF4; border-radius:18px; box-shadow:0 8px 24px rgba(10,31,68,.045); }
+.el-sort-tabs { gap:8px; }
+.el-sort-tabs button { border-radius:999px; }
+
+/* Booking progress */
+.el-stepsbar { position:relative; z-index:1; background:rgba(255,255,255,.96); box-shadow:0 5px 18px rgba(10,31,68,.035); }
+.el-steps li.active .num { box-shadow:0 0 0 5px rgba(255,209,0,.22); }
+
+/* Passenger details, payment, registration and other form pages */
+.el-page { background:linear-gradient(180deg,#F7F9FD 0%,#F3F6FB 100%); }
+.el-page > .el-container > .el-card,
+.el-page .el-card {
+  border:1px solid #E3EAF4;
+  border-radius:22px;
+  box-shadow:0 16px 42px rgba(10,31,68,.075);
+}
+.el-page-title { letter-spacing:-.04em; }
+.el-page-title::after { width:52px; height:4px; border-radius:8px; }
+.el-page-sub { line-height:1.7; }
+.el-field-group { margin-bottom:20px; }
+.el-field-group label { font-size:12px; letter-spacing:.035em; color:#425574; }
+.el-field-group input,
+.el-field-group select,
+.el-field-group textarea {
+  min-height:48px;
+  border:1.5px solid #DCE4F0;
+  border-radius:12px;
+  background:#FCFDFF;
+  padding:11px 14px;
+  transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.el-field-group input:hover,
+.el-field-group select:hover,
+.el-field-group textarea:hover { border-color:#AFC2E2; background:#fff; }
+.el-field-group input:focus,
+.el-field-group select:focus,
+.el-field-group textarea:focus { border-color:#1A5FD8; box-shadow:0 0 0 4px rgba(26,95,216,.10); background:#fff; outline:0; }
+.el-page .el-btn-block { min-height:50px; border-radius:13px; font-weight:800; }
+.el-page .el-btn-primary { box-shadow:0 9px 20px rgba(11,61,145,.16); }
+.el-page .el-btn-primary:hover { transform:translateY(-2px); box-shadow:0 13px 25px rgba(11,61,145,.22); }
+
+/* Passenger form */
+.el-page form[action="includes/pass_detail.inc.php"] > .el-card {
+  position:relative;
+  margin-bottom:20px !important;
+  padding:26px 28px;
+}
+.el-page form[action="includes/pass_detail.inc.php"] > .el-card > .el-page-sub {
+  display:flex; align-items:center; gap:10px;
+  color:#0B3D91; font:800 16px var(--font-display);
+}
+.el-page form[action="includes/pass_detail.inc.php"] > .el-card > .el-page-sub::before {
+  content:'\f007'; font-family:FontAwesome; display:grid; place-items:center;
+  width:32px; height:32px; border-radius:10px; color:#0B3D91; background:#EAF0FB;
+}
+
+/* Payment page */
+#el-payment-form .el-field-group input { letter-spacing:.04em; }
+#payment-button { background:linear-gradient(135deg,#FFE45C,#FFD100); color:#082B66; border:0; box-shadow:0 10px 22px rgba(240,185,11,.22); }
+#payment-button:hover { background:#FFDF33; transform:translateY(-2px); }
+
+/* Login */
+.user-auth-wrap.user-auth-wrap {
+  min-height:calc(100vh - 76px);
+  background:#F4F7FC;
+}
+.user-auth-wrap .user-auth-visual { min-height:620px; background-position:center 48%; }
+.user-auth-visual::after {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(120deg,rgba(5,22,55,.16),transparent 65%);
+}
+.user-visual-content h2 { letter-spacing:-.045em; line-height:1.08; }
+.user-auth-wrap .user-auth-form-side { width:min(510px,44%); padding:56px clamp(28px,5vw,72px); }
+.user-auth-wrap .user-auth-card { max-width:390px; }
+.user-auth-card h1 { letter-spacing:-.045em; font-size:32px; }
+.user-auth-sub { line-height:1.65; }
+.user-auth-field { margin-bottom:22px; }
+.user-auth-field input { min-height:50px; border-radius:12px; background:#FCFDFF; }
+.user-auth-submit { min-height:52px; }
+
+/* Flight tracking and tickets */
+.el-tracker { border:1px solid #E2E9F3; border-radius:20px; box-shadow:0 10px 28px rgba(10,31,68,.06); }
+.el-track-city { letter-spacing:-.035em; }
+.el-boardingpass { overflow:hidden; }
+.el-bp-main { background:#fff; }
+.el-bp-stub { background:linear-gradient(145deg,#0B3D91,#082B66); }
+
+@media (max-width: 900px) {
+  .user-auth-wrap.user-auth-wrap { min-height:0; }
+  .user-auth-wrap .user-auth-visual { min-height:300px; }
+  .user-auth-wrap .user-auth-form-side { width:100%; padding:42px 24px 52px; }
+}
+@media (max-width: 768px) {
+  .el-fc-main { padding:20px; }
+  .el-fc-side { padding:18px 20px; }
+  .el-page form[action="includes/pass_detail.inc.php"] > .el-card { padding:22px 18px; }
+  .el-modify { white-space:nowrap; }
+}
+@media (max-width: 480px) {
+  .user-auth-wrap .user-auth-visual { min-height:260px; padding:30px 22px !important; }
+  .user-visual-content h2 { font-size:30px; }
+  .user-visual-content p { font-size:14px; }
+  .user-auth-wrap .user-auth-form-side { padding:34px 20px 44px; }
+  .user-auth-wrap .user-auth-card h1 { font-size:27px; }
+  .el-fc-side { align-items:flex-start; flex-direction:column; gap:12px; }
+  .el-fc-side form,.el-fc-side > a { width:100%; }
+  .el-fc-side .el-btn { width:100%; }
+}

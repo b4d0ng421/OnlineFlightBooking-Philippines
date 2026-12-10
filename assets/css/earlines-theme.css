@@ -1,0 +1,209 @@
+/* =========================================================
+   EARLINES — unified accessible UI refresh
+   Teal / mint / white system. Presentation only: no PHP,
+   database, form names, routes, or JavaScript hooks changed.
+   ========================================================= */
+:root {
+  --brand: #0f766e !important;
+  --brand-dark: #115e59 !important;
+  --brand-bright: #0d9488 !important;
+  --brand-tint: #ccfbf1 !important;
+  --navy: #134e4a !important;
+  --accent: #f59e0b !important;
+  --accent-dark: #d97706 !important;
+  --accent-tint: #fffbeb !important;
+  --teal: #0f766e !important;
+  --teal-dark: #115e59 !important;
+  --teal-tint: #ccfbf1 !important;
+  --gold: #f59e0b !important;
+  --gold-tint: #fffbeb !important;
+  --ink: #172b2a !important;
+  --ink-soft: #244341 !important;
+  --paper: #f7faf9 !important;
+  --bg: #f7faf9 !important;
+  --card: #ffffff !important;
+  --line: #dce8e5 !important;
+  --text: #172b2a !important;
+  --muted: #526866 !important;
+  --slate: #526866 !important;
+  --font-display: Inter, "Segoe UI", Arial, sans-serif !important;
+  --font-body: Inter, "Segoe UI", Arial, sans-serif !important;
+  --font-mono: "Cascadia Mono", Consolas, monospace !important;
+}
+
+html { scroll-behavior: smooth; }
+body,
+body *:not(i):not(.fa):not([class*="fa-"]) {
+  font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+body { background: #f7faf9 !important; color: #172b2a !important; font-size: 15px; line-height: 1.6; }
+body :is(p, li, label, small, .form-text, .text-muted) { color: inherit; }
+h1, h2, h3, h4, h5, h6 { color: #173b38; font-weight: 750; letter-spacing: -.025em; line-height: 1.25; }
+p { line-height: 1.7; }
+a { transition: color .18s ease, background-color .18s ease; }
+img { height: auto; }
+:focus-visible { outline: 3px solid rgba(13,148,136,.45) !important; outline-offset: 3px; }
+
+/* Customer navigation and shared branding */
+.el-navbar { background: rgba(255,255,255,.97) !important; border-bottom: 1px solid #dce8e5 !important; box-shadow: 0 5px 24px rgba(18,55,51,.06) !important; }
+.el-brand-mark, .brand-mark { background: #0f766e !important; color: #fff !important; box-shadow: 0 7px 18px rgba(15,118,110,.2) !important; }
+.el-brand-word, .brand-word { color: #173b38 !important; }
+.el-navbar .nav-link h5 { color: #385451 !important; font-weight: 650 !important; }
+.el-navbar .nav-link:hover h5, .el-navbar .nav-item.active h5 { color: #0f766e !important; }
+.el-navbar .nav-item.active .nav-link { background: #e8f7f4 !important; border-radius: 10px; }
+.btn-login, .el-btn-solid, .el-btn-primary, .el-search-submit, .el-btn-cta { background: #0f766e !important; border-color: #0f766e !important; color: #fff !important; box-shadow: 0 7px 18px rgba(15,118,110,.17) !important; }
+.btn-login:hover, .el-btn-solid:hover, .el-btn-primary:hover, .el-search-submit:hover, .el-btn-cta:hover { background: #115e59 !important; border-color: #115e59 !important; color: #fff !important; transform: translateY(-1px); }
+.el-btn-ghost, .el-btn-outline { color: #0f766e !important; border-color: #9bcac2 !important; background: #fff !important; }
+.el-btn-ghost:hover, .el-btn-outline:hover { background: #e8f7f4 !important; color: #115e59 !important; }
+.el-avatar { background: #ccfbf1 !important; color: #115e59 !important; }
+.dropdown-menu { border: 1px solid #dce8e5 !important; border-radius: 12px !important; box-shadow: 0 14px 36px rgba(18,55,51,.12) !important; }
+.dropdown-item:hover, .dropdown-item:focus { background: #e8f7f4 !important; color: #115e59 !important; }
+
+/* Home hero and search */
+.el-hero--home { background: linear-gradient(125deg,#123f3b 0%,#0f766e 62%,#0d9488 100%) !important; }
+.el-hero-bg::after { background: linear-gradient(90deg,rgba(9,48,44,.88),rgba(15,118,110,.56)),linear-gradient(180deg,rgba(9,48,44,.08),rgba(9,48,44,.5)) !important; }
+.el-hero--home .el-hero-title em, .el-hero-chip i { color: #fcd34d !important; }
+.el-booker { background: #fff !important; border: 1px solid #dce8e5 !important; box-shadow: 0 22px 58px rgba(10,54,49,.18) !important; }
+.el-field, .el-field-group input, .el-field-group select, .el-field-group textarea { background: #fff !important; border-color: #cbded9 !important; color: #173b38 !important; }
+.el-field:focus-within, .el-field-group :is(input,select,textarea):focus { border-color: #0d9488 !important; box-shadow: 0 0 0 4px rgba(13,148,136,.12) !important; }
+.el-search-submit { min-height: 52px; }
+.el-chip, .el-hero-chip { border-color: #b7ddd5 !important; }
+.el-trust-item, .el-feature, .el-dest-card, .el-card, .el-flight-card, .el-filters, .el-tracker { border-color: #dce8e5 !important; box-shadow: 0 8px 25px rgba(18,55,51,.055) !important; }
+.el-dest-go, .el-dest-price, .el-feature-icon { background: #ccfbf1 !important; color: #115e59 !important; }
+.el-stats { background: linear-gradient(120deg,#115e59,#0f766e) !important; }
+.el-cta { background: #e8f7f4 !important; border: 1px solid #cce8e1 !important; }
+.el-cta :is(h2,h3,p) { color: #173b38 !important; }
+.el-footer { background: #123f3b !important; border-top: 4px solid #0d9488 !important; }
+.el-footer a { color: #d7f5ee !important; }
+.el-footer a:hover { color: #fff !important; }
+
+/* Search results and booking flow */
+.el-resbar { background: linear-gradient(120deg,#115e59,#0f766e 65%,#0d9488) !important; box-shadow: 0 14px 36px rgba(15,118,110,.16) !important; }
+.el-modify { color: #fff !important; border-color: rgba(255,255,255,.55) !important; }
+.el-modify:hover { background: #fff !important; color: #115e59 !important; }
+.el-flight-card { background: #fff !important; }
+.el-fc-side { background: #f0f9f7 !important; border-left: 1px solid #dce8e5 !important; }
+.el-fc-logo { background: #ccfbf1 !important; color: #115e59 !important; }
+.el-fc-line { background: linear-gradient(90deg,#9bcac2,#0d9488,#9bcac2) !important; }
+.el-stepsbar { border-bottom: 1px solid #dce8e5 !important; }
+.el-steps li.active .num, .el-steps li.done .num { background: #0f766e !important; color: #fff !important; box-shadow: 0 0 0 5px rgba(13,148,136,.13) !important; }
+.el-page { background: #f7faf9 !important; }
+.el-page .el-card { background: #fff !important; border: 1px solid #dce8e5 !important; box-shadow: 0 12px 34px rgba(18,55,51,.07) !important; }
+.el-page-title::after { background: #0d9488 !important; }
+.el-field-group label { color: #385451 !important; font-weight: 700 !important; }
+.el-field-group :is(input,select,textarea), .user-auth-field input, .auth-field input { min-height: 48px; border: 1px solid #cbded9 !important; border-radius: 11px !important; color: #173b38 !important; background: #fff !important; }
+.el-page .el-btn-block, .user-auth-submit, .auth-submit { min-height: 50px; border-radius: 11px !important; background: #0f766e !important; color: #fff !important; border-color: #0f766e !important; }
+#payment-button { background: #0f766e !important; color: #fff !important; }
+.el-bp-stub { background: linear-gradient(145deg,#0f766e,#115e59) !important; }
+.el-bp-class { background: #ccfbf1 !important; color: #115e59 !important; }
+
+/* Passenger and admin authentication panels (inline page styles included) */
+.user-auth-wrap, .auth-wrap { background: #f1f8f6 !important; }
+.user-auth-visual { background-position: center !important; }
+.user-visual-content h2 em { color: #a7f3d0 !important; }
+.user-visual-content h2, .auth-visual h2 { font-family: Inter,"Segoe UI",Arial,sans-serif !important; }
+.user-visual-content h2 em { color: #a7f3d0 !important; }
+.user-auth-form-side, .auth-form-side { background: #fff !important; box-shadow: -8px 0 28px rgba(18,55,51,.06) !important; }
+.user-auth-card h1, .auth-card h1 { color: #173b38 !important; }
+.user-auth-field label, .auth-field label { color: #526866 !important; }
+.user-auth-field input:focus, .auth-field input:focus { border-color: #0d9488 !important; box-shadow: 0 0 0 4px rgba(13,148,136,.12) !important; }
+.auth-visual { background: linear-gradient(135deg,#123f3b 0%,#0f766e 100%) !important; }
+.brand-row { color: #0f766e !important; }
+.brand-row .brand-mark { background: #0f766e !important; color: #fff !important; }
+
+/* Admin shell, dashboard, tables and forms */
+body:not(.auth-page) { background: #f5f9f8 !important; }
+.shell, .content-area { background: #f5f9f8 !important; }
+.sidebar { background: linear-gradient(165deg,#123f3b 0%,#115e59 58%,#0f766e 100%) !important; box-shadow: 10px 0 30px rgba(18,63,59,.09) !important; }
+.sidebar .nav-link { color: rgba(255,255,255,.82) !important; border-radius: 11px !important; }
+.sidebar .nav-link:hover, .sidebar .nav-link.active { color: #fff !important; background: rgba(255,255,255,.13) !important; border-color: rgba(255,255,255,.12) !important; box-shadow: inset 3px 0 0 #a7f3d0 !important; }
+.sidebar .nav-link.active i, .sidebar .nav-link:hover i { color: #a7f3d0 !important; }
+.sidebar .pill-btn, .sidebar .pill-btn.solid { background: #fff !important; color: #115e59 !important; border-color: #fff !important; }
+.sidebar .pill-btn:hover { background: #ccfbf1 !important; }
+.topbar { background: rgba(255,255,255,.94) !important; border-bottom: 1px solid #dce8e5 !important; }
+.topbar-name, .page-title, .board-title { color: #173b38 !important; }
+.eyebrow, .page-sub { color: #526866 !important; }
+.topbar-date { background: #e8f7f4 !important; color: #385451 !important; }
+.logout-btn { border: 1px solid #cbded9 !important; color: #385451 !important; background: #fff !important; border-radius: 10px !important; }
+.logout-btn:hover { background: #fff1f0 !important; color: #b42318 !important; }
+.stat-card, .board-card, .light-card, .form-shell, .review-card { background: #fff !important; border: 1px solid #dce8e5 !important; border-radius: 16px !important; box-shadow: 0 7px 22px rgba(18,55,51,.055) !important; }
+.stat-card::before { background: #0f766e !important; }
+.stat-card.gold::before { background: #f59e0b !important; }
+.tab-row { background: #fff !important; border-color: #dce8e5 !important; }
+.tab-btn.active, .btn-primary { background: #0f766e !important; border-color: #0f766e !important; color: #fff !important; box-shadow: 0 6px 16px rgba(15,118,110,.15) !important; }
+.tab-btn.active:hover, .btn-primary:hover { background: #115e59 !important; border-color: #115e59 !important; }
+.data-table thead th { background: #eaf6f3 !important; color: #385451 !important; border-color: #dce8e5 !important; }
+.data-table tbody td { color: #294542 !important; border-color: #edf3f1 !important; }
+.data-table tbody tr:hover { background: #f4fbf9 !important; }
+.data-table input, .data-table select, .field-group input, .field-group select, .add-airline-form input { border: 1px solid #cbded9 !important; background: #fff !important; color: #173b38 !important; border-radius: 9px !important; }
+.data-table :is(input,select):focus, .field-group :is(input,select):focus { border-color: #0d9488 !important; box-shadow: 0 0 0 3px rgba(13,148,136,.12) !important; outline: 0 !important; }
+.row-id { color: #0f766e !important; }
+.badge-pill, .badge-arr, .badge-dep, .badge-scheduled { border-radius: 999px !important; }
+.board-empty { background: #f8fcfb !important; border-color: #cbded9 !important; }
+
+/* Make all controls legible, consistent and touch-friendly */
+button, input, select, textarea { font: inherit; }
+button, .btn, .el-btn, .pill-btn, .tab-btn, .logout-btn { min-height: 42px; font-weight: 650; }
+input, select, textarea { max-width: 100%; }
+input::placeholder, textarea::placeholder { color: #718783 !important; opacity: 1; }
+label { font-weight: 650; }
+.table-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-scroll table { min-width: 680px; }
+
+@media (max-width: 991.98px) {
+  .el-navbar .navbar-collapse { padding: 12px 0 16px; }
+  .el-navbar .navbar-nav { gap: 3px; }
+  .el-nav-actions { margin-top: 10px; }
+  .el-hero--home { padding-top: 52px !important; }
+  .user-auth-wrap { flex-direction: column; }
+  .user-auth-visual { min-height: 280px !important; padding: 32px 24px !important; }
+  .user-auth-form-side { width: 100% !important; padding: 38px 24px !important; }
+  .auth-wrap { flex-direction: column; }
+  .auth-visual { min-height: 260px; padding: 32px 24px !important; }
+  .auth-form-side { width: 100% !important; padding: 36px 24px !important; }
+}
+@media (max-width: 700px) {
+  body { font-size: 14px; }
+  .el-container { padding-left: 16px !important; padding-right: 16px !important; }
+  .el-hero--home .el-hero-title { font-size: clamp(34px,9vw,46px) !important; }
+  .el-booker { padding: 15px !important; }
+  .el-flight-card { border-radius: 15px !important; }
+  .el-fc-main { padding: 18px !important; }
+  .el-fc-side { padding: 16px !important; border-left: 0 !important; border-top: 1px solid #dce8e5 !important; }
+  .el-page .el-card { padding: 18px !important; }
+  .el-footer-grid { grid-template-columns: 1fr 1fr !important; }
+  .topbar { padding: 16px !important; }
+  .topbar-right { flex-wrap: wrap; }
+  .main-content { padding: 16px !important; }
+  .stat-grid { gap: 10px !important; }
+  .stat-card { min-width: 0; padding: 15px !important; }
+  .stat-value { font-size: 23px !important; }
+  .light-card, .board-card, .form-shell { padding: 16px !important; }
+  .sidebar-toggle { background: rgba(255,255,255,.14) !important; color: #fff !important; border-color: rgba(255,255,255,.3) !important; }
+}
+@media (max-width: 420px) {
+  .el-footer-grid { grid-template-columns: 1fr !important; }
+  .stat-grid { grid-template-columns: 1fr !important; }
+  .topbar-name { font-size: 20px !important; }
+  .user-auth-visual, .auth-visual { min-height: 220px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+
+/* Earlines brand mark — custom airplane logo */
+.el-brand-mark, .brand-mark {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  overflow: hidden; background: #0F766E !important; border-radius: 11px !important;
+  transform: none !important;
+}
+.el-brand-mark img, .brand-mark img {
+  display: block; width: 100%; height: 100%; max-width: 100%; max-height: 100%;
+  object-fit: contain; transform: none !important;
+}
+.el-brand-mark img { width: 38px; height: 38px; }
+.brand-mark img { width: 34px; height: 34px; }
+.auth-card .brand-row .brand-mark { transform: none !important; }
