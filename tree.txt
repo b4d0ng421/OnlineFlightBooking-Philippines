@@ -15,8 +15,17 @@
 ├── assets
 │   ├── css
 │   │   ├── admin.css
+│   │   ├── earlines-admin-final.css
+│   │   ├── earlines-admin-premium.css
+│   │   ├── earlines-admin-refined.css
 │   │   ├── earlines-admin.css
+│   │   ├── earlines-booking.css
+│   │   ├── earlines-home.css
+│   │   ├── earlines-polish.css
+│   │   ├── earlines-premium.css
+│   │   ├── earlines-redesign.css
 │   │   ├── earlines-site.css
+│   │   ├── earlines-theme.css
 │   │   ├── form.css
 │   │   ├── form.css.map
 │   │   ├── form.scss
@@ -29,6 +38,10 @@
 │   ├── images
 │   │   ├── airtic.png
 │   │   ├── beach.svg
+│   │   ├── earlines-logo-icon.svg
+│   │   ├── earlines-logo.png
+│   │   ├── earlines-logo.svg
+│   │   ├── earlines-mark.svg
 │   │   ├── magellan cross.jpg
 │   │   ├── mayon volcano legazpi city.jpg
 │   │   ├── philippine eagle center davao city.webp
@@ -45,10 +58,12 @@
 │   │   └── easyResponsiveTabs.js
 │   └── layout.txt
 ├── DATABASE FILE
-│   └── ofbsphp.sql
+│   ├── ofbsphp.sql
+│   └── upgrade-payment-security.sql
 ├── helpers
 │   ├── helper.php
-│   └── init_conn_db.php
+│   ├── init_conn_db.php
+│   └── security.php
 ├── includes
 │   ├── admin
 │   │   ├── admin.inc.php
@@ -67,7 +82,8 @@
 │   └── reset-request.inc.php
 ├── sub-views
 │   ├── footer.php
-│   └── header.php
+│   ├── header.php
+│   └── steps.php
 ├── vendor
 │   ├── composer
 │   │   ├── autoload_classmap.php
@@ -142,24 +158,27 @@
 │   │       ├── get_oauth_token.php
 │   │       └── LICENSE
 │   └── autoload.php
+├── .env
 ├── 01 LOGIN DETAILS & PROJECT INFO.txt
 ├── about.php
+├── BATCH1-README.txt
+├── BATCH2-README.txt
 ├── book_flight.php
 ├── create-new-pwd.php
 ├── e_ticket.php
+├── Earlines Flight Booking Improvement Roadmap.md
+├── Earlines-Improvement-Roadmap.md
+├── EARLINES-UPDATED-README.md
 ├── feedback.php
+├── FINAL-UPDATE-README.md
 ├── index.php
 ├── login.php
 ├── my_flights.php
 ├── pass_form.php
 ├── pay_success.php
 ├── payment.php
+├── PROJECT-COMPLETION-STATUS.md
+├── REDESIGN-INSTALLATION.txt
 ├── register.php
 ├── reset-pwd.php
 └── ticket.php
-
-
-code for tree
-
-npm install -g tree-md-generator
-make-tree --ignore ".vscode,node_modules,.git" --output tree.txt

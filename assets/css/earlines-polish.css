@@ -1,0 +1,11 @@
+/* Earlines final consistency and accessibility layer */
+:root{--el-brand:#0f766e;--el-brand-dark:#115e59;--el-mint:#ccfbf1;--el-paper:#f5f8f7;--el-ink:#18332f;--el-muted:#60736f;--el-border:#dce8e4;--el-accent:#f59e0b}
+html{scroll-behavior:smooth}body{font-family:Inter,"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--el-ink);background:var(--el-paper);line-height:1.55}button,input,select,textarea{font:inherit}button,a,input,select,textarea{outline-offset:3px} :focus-visible{outline:3px solid rgba(15,118,110,.35)!important;outline-offset:2px}
+.el-brand-mark,.brand-mark{display:inline-flex;align-items:center;justify-content:center;background:var(--el-brand);border-radius:12px;overflow:hidden}.el-brand-mark img,.brand-mark img{display:block;object-fit:contain}
+.el-navbar{background:#fff!important;border-bottom:1px solid var(--el-border);box-shadow:0 4px 18px rgba(17,54,48,.045)}
+.el-btn,.el-btn-solid,.btn-login,.pill-btn{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}.el-btn:hover,.el-btn-solid:hover,.btn-login:hover,.pill-btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(15,118,110,.16)}
+.el-card,.el-tracker,.el-flight-card,.el-boardingpass{border-color:var(--el-border)}
+.el-field-group label,.el-field label{font-weight:700;color:#244640;letter-spacing:.01em}.el-field-group input,.el-field-group select,.el-field-group textarea{min-height:46px;border:1px solid #cbdcd6;border-radius:10px;color:var(--el-ink);background:#fff}.el-field-group input:focus,.el-field-group select:focus,.el-field-group textarea:focus{border-color:var(--el-brand);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+.el-payment-demo-note{padding:16px;border:1px solid #a7f3d0;border-radius:12px;background:#ecfdf5;color:#14532d;margin-bottom:16px}.el-payment-demo-note p{margin-top:5px;color:#285c49}
+@media(max-width:767px){.el-container{padding-left:16px!important;padding-right:16px!important}.el-page{padding-top:24px;padding-bottom:32px}.el-page-title{font-size:clamp(24px,6vw,34px)}.el-flight-card{grid-template-columns:1fr}.el-fc-side{border-left:0;border-top:1px solid var(--el-border);padding-top:14px}.el-boardingpass{flex-direction:column}.el-bp-stub{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}

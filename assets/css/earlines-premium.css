@@ -1,0 +1,122 @@
+/* Earlines Premium Identity — customer experience
+   Palette: Midnight Navy / Ocean Emerald / Champagne / Porcelain.
+   Presentation-only layer: preserves existing PHP, forms, IDs and JS hooks. */
+:root {
+  --navy:#102A43 !important;
+  --brand:#087F70 !important;
+  --brand-dark:#075B52 !important;
+  --brand-bright:#13A18E !important;
+  --brand-tint:#E5F4F0 !important;
+  --accent:#D6AD68 !important;
+  --accent-dark:#B88A45 !important;
+  --accent-tint:#F8F0E2 !important;
+  --danger:#C85C52 !important;
+  --danger-tint:#FCEDEA !important;
+  --success:#16866C !important;
+  --success-tint:#E5F4EF !important;
+  --bg:#F5F7F6 !important;
+  --card:#FFFFFF !important;
+  --line:#DFE8E5 !important;
+  --text:#183344 !important;
+  --muted:#667B83 !important;
+  --muted-2:#93A4A8 !important;
+  --ink:#183344 !important;
+  --ink-soft:#102A43 !important;
+  --teal:#087F70 !important;
+  --teal-dark:#075B52 !important;
+  --teal-tint:#E5F4F0 !important;
+  --gold:#D6AD68 !important;
+  --gold-tint:#F8F0E2 !important;
+  --paper:#F5F7F6 !important;
+  --slate:#667B83 !important;
+  --el-home-navy:#102A43 !important;
+  --el-home-blue:#087F70 !important;
+  --el-home-bright:#13A18E !important;
+  --el-home-yellow:#D6AD68 !important;
+  --el-home-bg:#F5F7F6 !important;
+}
+html,body { background:#F5F7F6; color:#183344; }
+body { font-family:'Inter','Segoe UI',sans-serif; }
+h1,h2,h3,h4,h5,.el-brand-word,.el-hero-title { font-family:'Plus Jakarta Sans','Inter',sans-serif; }
+::selection { background:#D6AD68; color:#102A43; }
+:focus-visible { outline-color:#13A18E !important; }
+.el-navbar { background:rgba(255,255,255,.97); border-bottom:1px solid #DFE8E5; box-shadow:0 5px 24px rgba(16,42,67,.055); }
+.el-brand-mark { background:linear-gradient(145deg,#13A18E,#075B52); color:#fff; box-shadow:0 7px 18px rgba(8,127,112,.24); }
+.el-brand-mark .fa { transform:none; }
+.el-brand-word { color:#102A43; }
+.el-brand-word b { color:#087F70; }
+.el-navbar .nav-item.active .nav-link { background:#E5F4F0; }
+.el-navbar .nav-link:hover h5,.el-navbar .nav-item.active h5 { color:#087F70; }
+.el-btn-solid,.el-search-submit,.el-btn-cta { background:linear-gradient(135deg,#0B8C7A,#075B52) !important; border-color:#087F70 !important; color:#fff !important; box-shadow:0 9px 22px rgba(8,127,112,.19); }
+.el-btn-solid:hover,.el-search-submit:hover,.el-btn-cta:hover { background:linear-gradient(135deg,#13A18E,#075B52) !important; color:#fff !important; }
+.el-btn-ghost,.el-navbar .btn-login { color:#075B52; border-color:#D7E4E0; }
+.el-btn-ghost:hover,.el-navbar .btn-login:hover { color:#075B52; border-color:#13A18E; background:#E5F4F0; }
+.el-avatar { background:#F8F0E2; color:#102A43; }
+.el-hero--home { background:linear-gradient(120deg,#102A43 0%,#075B52 100%); }
+.el-hero-bg::after { background:linear-gradient(90deg,rgba(9,35,51,.86),rgba(7,91,82,.58)),linear-gradient(180deg,rgba(9,35,51,.06),rgba(9,35,51,.56)); }
+.el-hero--home .el-hero-title em { color:#E6C58D; }
+.el-hero-chip { border-color:rgba(230,197,141,.55); }
+.el-booker { border:1px solid rgba(255,255,255,.92); box-shadow:0 28px 75px rgba(16,42,67,.24); }
+.el-field { border-color:#DFE8E5; }
+.el-field:hover { border-color:#9CCFC4; }
+.el-field:focus-within,.el-field.is-open { border-color:#13A18E; box-shadow:0 0 0 4px rgba(19,161,142,.12); }
+.el-chip { border-color:#D7E8E2; color:#087F70; background:#F2F8F6; }
+.el-trust-item { border-color:#E2EBE7; box-shadow:0 7px 22px rgba(16,42,67,.045); }
+.el-feature-icon { background:#E5F4F0; color:#087F70; }
+.el-section-title { color:#102A43; }
+.el-eyebrow { color:#087F70; }
+.el-dest-card { box-shadow:0 12px 28px rgba(16,42,67,.12); }
+.el-dest-card::after { background:linear-gradient(180deg,rgba(9,35,51,.02) 10%,rgba(9,35,51,.18) 42%,rgba(9,35,51,.91) 100%); }
+.el-dest-price { background:#fff; color:#075B52; }
+.el-stats,.el-cta { background:linear-gradient(120deg,#102A43 0%,#075B52 100%); }
+.el-footer { border-top:3px solid #D6AD68; }
+.el-footer a:hover { color:#13A18E; }
+/* Shared passenger forms, cards, tables and content pages */
+main,.container { color:#183344; }
+.card,.form-card,.booking-card,.ticket-card,.payment-card,.review-card,.panel { border-color:#DFE8E5; border-radius:16px; box-shadow:0 8px 26px rgba(16,42,67,.055); }
+input:not([type=checkbox]):not([type=radio]),select,textarea { border-color:#D8E4E0; border-radius:10px; }
+input:focus,select:focus,textarea:focus { border-color:#13A18E !important; box-shadow:0 0 0 3px rgba(19,161,142,.12) !important; outline:0; }
+button,.btn { transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease; }
+.btn-primary,.btn-success { background:#087F70; border-color:#087F70; }
+.btn-primary:hover,.btn-success:hover { background:#075B52; border-color:#075B52; }
+.btn-warning { background:#D6AD68; border-color:#D6AD68; color:#102A43; }
+.btn-outline-primary { color:#087F70; border-color:#087F70; }
+.btn-outline-primary:hover { background:#087F70; border-color:#087F70; }
+table thead th { background:#EDF5F2; color:#34545B; }
+.alert-success { color:#17634F; background:#E5F4EF; border-color:#C6E6DB; }
+@media(max-width:640px) { .el-navbar .navbar-brand { margin-right:12px; } .el-brand-word { font-size:20px; } }
+/* =====================================
+   EARLINES CUSTOM BRAND LOGO
+===================================== */
+
+.el-brand-image {
+    width: 42px;
+    height: 42px;
+    display: block;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 12px;
+    transition: transform 0.25s ease;
+}
+
+.el-brand-image:hover {
+    transform: translateY(-2px) scale(1.04);
+}
+
+.navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none !important;
+}
+
+.el-brand-word {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #102A43;
+}
+
+.el-brand-word b {
+    color: #087F70;
+}

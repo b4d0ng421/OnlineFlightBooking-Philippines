@@ -160,31 +160,31 @@ CREATE TABLE `flight` (
 -- Dumping data for table `flight`
 --
 -- All domestic PH routes, priced in PHP. Rows 2-19 are dated "today"
--- (2026-07-10) so the admin dashboard's Today's Flights / Issues /
+-- (2027-01-15) so the admin dashboard's Today's Flights / Issues /
 -- Departed / Arrived boards have live sample data out of the box.
 
 INSERT INTO `flight` (`flight_id`, `admin_id`, `arrivale`, `departure`, `Destination`, `source`, `airline`, `Seats`, `duration`, `Price`, `status`, `issue`, `last_seat`, `bus_seats`, `last_bus_seat`) VALUES
-(1, 1, '2026-07-08 07:12:00', '2026-07-08 06:05:00', 'Cebu City', 'Manila', 'Earlines', '150', '1', 2599, '', '', '', 20, ''),
-(2, 1, '2026-07-10 08:15:00', '2026-07-10 07:10:00', 'Davao City', 'Cebu City', 'IslandJet PH', '58', '1', 2899, 'arr', '', '14C', 20, ''),
-(3, 1, '2026-07-10 08:50:00', '2026-07-10 07:40:00', 'Manila', 'Iloilo City', 'SkyLuzon Air', '52', '1', 2199, 'arr', '', '9A', 20, ''),
-(4, 1, '2026-07-10 09:00:00', '2026-07-10 08:05:00', 'Cebu City', 'Bacolod City', 'VisMin Airways', '110', '1', 1899, 'issue', '90', '', 20, ''),
-(5, 1, '2026-07-10 09:45:00', '2026-07-10 08:30:00', 'Puerto Princesa', 'Manila', 'Earlines', '160', '1', 3299, '', '', '', 20, ''),
-(6, 1, '2026-07-10 10:10:00', '2026-07-10 09:00:00', 'Bacolod City', 'Manila', 'Archipelago Air', '165', '1', 2750, '', '', '', 20, ''),
-(7, 1, '2026-07-10 10:05:00', '2026-07-10 09:15:00', 'Tacloban City', 'Cebu City', 'Pacific Wings', '45', '1', 1899, '', '', '', 20, ''),
-(8, 1, '2026-07-10 11:20:00', '2026-07-10 09:30:00', 'Zamboanga City', 'Manila', 'Bayanihan Air', '170', '2', 4599, 'arr', '', '21B', 20, ''),
-(9, 1, '2026-07-10 10:55:00', '2026-07-10 10:00:00', 'Cagayan de Oro', 'Davao City', 'Mindanao Air', '60', '1', 1799, '', '', '', 20, ''),
-(10, 1, '2026-07-10 11:30:00', '2026-07-10 10:20:00', 'Manila', 'Cebu City', 'GoIsland Airlines', '175', '1', 2699, '', '', '', 20, ''),
-(11, 1, '2026-07-10 11:55:00', '2026-07-10 10:45:00', 'Kalibo', 'Manila', 'Earlines', '155', '1', 2999, '', '', '', 20, ''),
-(12, 1, '2026-07-10 12:30:00', '2026-07-10 11:00:00', 'Butuan City', 'Manila', 'IslandJet PH', '140', '1', 3899, '', '', '', 20, ''),
-(13, 1, '2026-07-10 12:15:00', '2026-07-10 11:20:00', 'Legazpi City', 'Manila', 'SkyLuzon Air', '70', '1', 1999, 'issue', '75', '', 20, ''),
-(14, 1, '2026-07-10 13:00:00', '2026-07-10 11:45:00', 'General Santos', 'Cebu City', 'VisMin Airways', '130', '1', 3299, 'issue', '110', '', 20, ''),
-(15, 1, '2026-07-10 13:35:00', '2026-07-10 12:10:00', 'Dumaguete City', 'Manila', 'Archipelago Air', '175', '1', 3499, 'issue', '95', '', 20, ''),
-(16, 1, '2026-07-10 13:45:00', '2026-07-10 12:40:00', 'Roxas City', 'Manila', 'Pacific Wings', '48', '1', 2450, 'dep', '', '', 20, ''),
-(17, 1, '2026-07-10 15:05:00', '2026-07-10 13:10:00', 'Manila', 'Davao City', 'Bayanihan Air', '190', '2', 4299, 'arr', '', '', 20, ''),
-(18, 1, '2026-07-10 14:40:00', '2026-07-10 13:30:00', 'Puerto Princesa', 'Cebu City', 'GoIsland Airlines', '180', '1', 3199, 'dep', '', '', 20, ''),
-(19, 1, '2026-07-10 15:30:00', '2026-07-10 14:00:00', 'Surigao City', 'Manila', 'Earlines', '145', '1', 3699, '', '', '', 20, ''),
-(20, 1, '2026-07-10 23:58:00', '2026-07-10 22:14:00', 'Caticlan', 'Manila', 'Mindanao Air', '75', '1', 2899, 'dep', '', '21B', 20, ''),
-(21, 1, '2026-07-11 00:20:00', '2026-07-10 23:15:00', 'Cagayan de Oro', 'Zamboanga City', 'IslandJet PH', '65', '1', 1799, '', '', '', 20, '');
+(1, 1, '2027-01-13 07:12:00', '2027-01-13 06:05:00', 'Cebu City', 'Manila', 'Earlines', '150', '1', 2599, '', '', '', 20, ''),
+(2, 1, '2027-01-15 08:15:00', '2027-01-15 07:10:00', 'Davao City', 'Cebu City', 'IslandJet PH', '58', '1', 2899, 'arr', '', '14C', 20, ''),
+(3, 1, '2027-01-15 08:50:00', '2027-01-15 07:40:00', 'Manila', 'Iloilo City', 'SkyLuzon Air', '52', '1', 2199, 'arr', '', '9A', 20, ''),
+(4, 1, '2027-01-15 09:00:00', '2027-01-15 08:05:00', 'Cebu City', 'Bacolod City', 'VisMin Airways', '110', '1', 1899, 'issue', '90', '', 20, ''),
+(5, 1, '2027-01-15 09:45:00', '2027-01-15 08:30:00', 'Puerto Princesa', 'Manila', 'Earlines', '160', '1', 3299, '', '', '', 20, ''),
+(6, 1, '2027-01-15 10:10:00', '2027-01-15 09:00:00', 'Bacolod City', 'Manila', 'Archipelago Air', '165', '1', 2750, '', '', '', 20, ''),
+(7, 1, '2027-01-15 10:05:00', '2027-01-15 09:15:00', 'Tacloban City', 'Cebu City', 'Pacific Wings', '45', '1', 1899, '', '', '', 20, ''),
+(8, 1, '2027-01-15 11:20:00', '2027-01-15 09:30:00', 'Zamboanga City', 'Manila', 'Bayanihan Air', '170', '2', 4599, 'arr', '', '21B', 20, ''),
+(9, 1, '2027-01-15 10:55:00', '2027-01-15 10:00:00', 'Cagayan de Oro', 'Davao City', 'Mindanao Air', '60', '1', 1799, '', '', '', 20, ''),
+(10, 1, '2027-01-15 11:30:00', '2027-01-15 10:20:00', 'Manila', 'Cebu City', 'GoIsland Airlines', '175', '1', 2699, '', '', '', 20, ''),
+(11, 1, '2027-01-15 11:55:00', '2027-01-15 10:45:00', 'Kalibo', 'Manila', 'Earlines', '155', '1', 2999, '', '', '', 20, ''),
+(12, 1, '2027-01-15 12:30:00', '2027-01-15 11:00:00', 'Butuan City', 'Manila', 'IslandJet PH', '140', '1', 3899, '', '', '', 20, ''),
+(13, 1, '2027-01-15 12:15:00', '2027-01-15 11:20:00', 'Legazpi City', 'Manila', 'SkyLuzon Air', '70', '1', 1999, 'issue', '75', '', 20, ''),
+(14, 1, '2027-01-15 13:00:00', '2027-01-15 11:45:00', 'General Santos', 'Cebu City', 'VisMin Airways', '130', '1', 3299, 'issue', '110', '', 20, ''),
+(15, 1, '2027-01-15 13:35:00', '2027-01-15 12:10:00', 'Dumaguete City', 'Manila', 'Archipelago Air', '175', '1', 3499, 'issue', '95', '', 20, ''),
+(16, 1, '2027-01-15 13:45:00', '2027-01-15 12:40:00', 'Roxas City', 'Manila', 'Pacific Wings', '48', '1', 2450, 'dep', '', '', 20, ''),
+(17, 1, '2027-01-15 15:05:00', '2027-01-15 13:10:00', 'Manila', 'Davao City', 'Bayanihan Air', '190', '2', 4299, 'arr', '', '', 20, ''),
+(18, 1, '2027-01-15 14:40:00', '2027-01-15 13:30:00', 'Puerto Princesa', 'Cebu City', 'GoIsland Airlines', '180', '1', 3199, 'dep', '', '', 20, ''),
+(19, 1, '2027-01-15 15:30:00', '2027-01-15 14:00:00', 'Surigao City', 'Manila', 'Earlines', '145', '1', 3699, '', '', '', 20, ''),
+(20, 1, '2027-01-15 23:58:00', '2027-01-15 22:14:00', 'Caticlan', 'Manila', 'Mindanao Air', '75', '1', 2899, 'dep', '', '21B', 20, ''),
+(21, 1, '2027-01-16 00:20:00', '2027-01-15 23:15:00', 'Cagayan de Oro', 'Zamboanga City', 'IslandJet PH', '65', '1', 1799, '', '', '', 20, '');
 
 -- --------------------------------------------------------
 
@@ -222,24 +222,31 @@ INSERT INTO `passenger_profile` (`passenger_id`, `user_id`, `flight_id`, `mobile
 --
 
 CREATE TABLE `payment` (
-  `card_no` varchar(16) NOT NULL,
+  `payment_id` int(11) NOT NULL AUTO_INCREMENT,
+  `payment_reference` varchar(32) NOT NULL,
   `user_id` int(11) NOT NULL,
   `flight_id` int(11) NOT NULL,
-  `expire_date` varchar(5) DEFAULT NULL,
-  `amount` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+  `amount` int(11) NOT NULL,
+  `payment_status` varchar(20) NOT NULL DEFAULT 'PENDING',
+  `payment_method` varchar(20) NOT NULL DEFAULT 'DEMO',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`payment_id`),
+  UNIQUE KEY `payment_reference` (`payment_reference`),
+  KEY `user_id` (`user_id`),
+  KEY `flight_id` (`flight_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `payment`
 --
 
-INSERT INTO `payment` (`card_no`, `user_id`, `flight_id`, `expire_date`, `amount`) VALUES
-('4013560012345678', 4, 2, '10/28', 2899),
-('4013560087654321', 2, 20, '12/27', 2899),
-('4571220099887766', 2, 3, '12/27', 2199),
-('4571220011223344', 2, 8, '12/27', 4599),
-('5289330055667788', 3, 2, '12/27', 2899),
-('5289330099001122', 1, 1, '02/28', 2599);
+INSERT INTO `payment` (`payment_reference`, `user_id`, `flight_id`, `amount`, `payment_status`, `payment_method`) VALUES
+('DEMO-SEED-0001',4,2,2899,'SIMULATED','DEMO'),
+('DEMO-SEED-0002',2,20,2899,'SIMULATED','DEMO'),
+('DEMO-SEED-0003',2,3,2199,'SIMULATED','DEMO'),
+('DEMO-SEED-0004',2,8,4599,'SIMULATED','DEMO'),
+('DEMO-SEED-0005',3,2,2899,'SIMULATED','DEMO'),
+('DEMO-SEED-0006',1,1,2599,'SIMULATED','DEMO');
 
 -- --------------------------------------------------------
 
@@ -341,14 +348,6 @@ ALTER TABLE `flight`
 --
 ALTER TABLE `passenger_profile`
   ADD PRIMARY KEY (`passenger_id`),
-  ADD KEY `user_id` (`user_id`),
-  ADD KEY `flight_id` (`flight_id`);
-
---
--- Indexes for table `payment`
---
-ALTER TABLE `payment`
-  ADD PRIMARY KEY (`card_no`),
   ADD KEY `user_id` (`user_id`),
   ADD KEY `flight_id` (`flight_id`);
 

@@ -18,7 +18,8 @@ function earlines_nav_active($page, $current) {
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/earlines-admin.css?v=6">
     <link rel="stylesheet" href="../assets/css/earlines-admin-refined.css?v=1">
-    <link rel="stylesheet" href="../assets/css/earlines-redesign.css?v=1">
+    <link rel="stylesheet" href="../assets/css/earlines-admin-premium.css?v=2">
+    <link rel="stylesheet" href="../assets/css/earlines-admin-final.css?v=1">
     <title>Earlines &mdash; Admin</title>
     <link rel="icon" href="../assets/images/brand.png" type="image/x-icon">
 </head>
@@ -27,7 +28,7 @@ function earlines_nav_active($page, $current) {
 <div class="shell">
     <aside class="sidebar">
         <a class="brand" href="index.php">
-            <span class="brand-mark"><img src="../assets/images/earlines-logo.svg" alt="Earlines logo"></span>
+            <span class="brand-mark"><img src="../assets/images/earlines-logo-icon.svg" alt=""></span>
             <span class="brand-word">Earlines</span>
         </a>
         <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">

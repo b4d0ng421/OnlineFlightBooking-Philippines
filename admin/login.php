@@ -194,7 +194,7 @@ if (isset($_GET['error'])) {
     <section class="auth-form-side">
         <div class="auth-card">
             <div class="brand-row">
-                <span class="brand-mark"><i class="fa fa-paper-plane"></i></span>
+                <span class="brand-mark"><img src="../assets/images/earlines-logo-icon.svg" alt=""></span>
                 <span class="word">Earlines Ops</span>
             </div>
             <h1>Admin Sign in</h1>
